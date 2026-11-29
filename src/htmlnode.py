@@ -47,3 +47,31 @@ class LeafNode(HTMLNode):
 
     def __repr__(self):
         return f"LeafNode({self.tag}, {self.value}, {self.props})"
+
+
+class ParentNode(HTMLNode):
+    def __init__(
+        self,
+        tag: str,
+        children: list["HTMLNode"],
+        props: dict[str, str] | None = None,
+    ):
+        super().__init__(tag=tag, value=None, children=children, props=props)
+
+    def to_html(self) -> str:
+        if self.tag is None:
+            raise ValueError("invalid HTML: no tag")
+
+        if self.children is None:
+            raise ValueError("invalud HTML: no children")
+
+        temp_str = ""
+
+        for child in self.children:
+            child_to_html = child.to_html()
+            temp_str += child_to_html
+
+        return f"<{self.tag}{self.props_to_html()}>{temp_str}</{self.tag}>"
+
+    def __repr__(self):
+        return f"ParentNode({self.tag}, children: {self.children}, {self.props})"
