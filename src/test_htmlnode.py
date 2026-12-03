@@ -53,11 +53,11 @@ class TestLeafNode(unittest.TestCase):
             node.to_html(), '<a href="https://www.google.com">Click me!</a>'
         )
 
-    def test_leaf_to_html_nonetag(self):
+    def test_leaf_to_html_none_tag(self):
         node = LeafNode(None, "Click me!", {"href": "https://www.google.com"})
         self.assertEqual(node.to_html(), "Click me!")
 
-    def test_leaf_to_html_nonevalue(self):
+    def test_leaf_to_html_none_value(self):
         node = LeafNode("a", None, {"href": "https://www.google.com"})
         with self.assertRaises(ValueError):
             node.to_html()
@@ -93,7 +93,7 @@ class TestParentNode(unittest.TestCase):
             "<p><b>Bold text</b>Normal text<i>italic text</i>Normal text</p>",
         )
 
-    def test_to_html_withprops(self):
+    def test_to_html_with_props(self):
         node = ParentNode(
             "h2",
             [
@@ -126,12 +126,12 @@ class TestParentNode(unittest.TestCase):
             '<h2 href="https://www.google.com" target="_blank"><b href="https://www.google.com" target="_blank">Bold text</b>Normal text<i>italic text</i>Normal text</h2>',
         )
 
-    def test_to_html_nochildren(self):
+    def test_to_html_no_children(self):
         node = ParentNode("b", None, {"href": "https://www.google.com"})
         with self.assertRaises(ValueError):
             node.to_html()
 
-    def test_to_html_notag(self):
+    def test_to_html_no_tag(self):
         child_one = HTMLNode("span", "child one")
         child_two = HTMLNode("b", "child two")
         node = ParentNode(

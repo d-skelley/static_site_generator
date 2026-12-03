@@ -83,17 +83,17 @@ class TestTextNodetoHTMLNode(unittest.TestCase):
             {"src": "https://www.google.com", "alt": "This is a text node"},
         )
 
-    def test_text_linknone(self):
+    def test_text_link_none(self):
         node = TextNode("This is a text node", TextType.LINK)
         with self.assertRaises(ValueError):
             text_node_to_html_node(node)
 
-    def test_text_imagenone(self):
+    def test_text_image_none(self):
         node = TextNode("This is a text node", TextType.IMAGE)
         with self.assertRaises(ValueError):
             text_node_to_html_node(node)
 
-    def test_text_typetypeother(self):
+    def test_text_texttype_other(self):
         node = TextNode("This is a text node", "invalid text type")
         with self.assertRaises(ValueError):
             text_node_to_html_node(node)
