@@ -1,5 +1,4 @@
 import re
-from posix import link
 
 from textnode import TextNode, TextType
 

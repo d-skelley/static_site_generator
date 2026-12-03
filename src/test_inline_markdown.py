@@ -462,6 +462,16 @@ class TestSplitNodesImage(unittest.TestCase):
             new_nodes,
         )
 
+    def test_split_images_empty_alt_and_url(self):
+        node = TextNode("![]()", TextType.TEXT)
+        new_nodes = split_nodes_image([node])
+        self.assertListEqual(
+            [
+                TextNode("", TextType.IMAGE, ""),
+            ],
+            new_nodes,
+        )
+
     def test_split_images_empty_list(self):
         new_nodes = split_nodes_image([])
         self.assertListEqual(
@@ -692,6 +702,16 @@ class TestSplitNodesLink(unittest.TestCase):
                 TextNode(" and here is another one ", TextType.TEXT),
                 TextNode("test", TextType.LINK, "https://www.wowlogs.com"),
                 TextNode(" and bonus text", TextType.TEXT),
+            ],
+            new_nodes,
+        )
+
+    def test_split_links_empty_url(self):
+        node = TextNode("[text]()", TextType.TEXT)
+        new_nodes = split_nodes_link([node])
+        self.assertListEqual(
+            [
+                TextNode("text", TextType.LINK, ""),
             ],
             new_nodes,
         )
