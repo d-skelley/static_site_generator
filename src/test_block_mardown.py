@@ -133,12 +133,12 @@ class TestBlockToBlockType(unittest.TestCase):
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.PARAGRAPH, new_block)
 
-    def test_block_to_blocktype_heading_bait(self):
+    def test_block_to_blocktype_heading_bait_no_space(self):
         markdown_block = "######test string"
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.PARAGRAPH, new_block)
 
-    def test_block_to_blocktype_heading_bait2(self):
+    def test_block_to_blocktype_heading_no_space_middle_bait(self):
         markdown_block = "######test string ### test string"
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.PARAGRAPH, new_block)
@@ -150,7 +150,7 @@ test string
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.CODE, new_block)
 
-    def test_block_to_blocktype_code2(self):
+    def test_block_to_blocktype_code_multi_line(self):
         markdown_block = """```
 test string
 test string
@@ -158,59 +158,59 @@ test string
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.CODE, new_block)
 
-    def test_block_to_blocktype_code_bait(self):
+    def test_block_to_blocktype_code_bait_no_new_line(self):
         markdown_block = """```test string```"""
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.PARAGRAPH, new_block)
 
-    def test_block_to_blocktype_code_bait_2(self):
+    def test_block_to_blocktype_code_bait_no_closing(self):
         markdown_block = """```
 test string"""
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.PARAGRAPH, new_block)
 
-    def test_block_to_blocktype_code_bait_3(self):
+    def test_block_to_blocktype_code_bait_no_starting_new_line(self):
         markdown_block = """```test string
 ```"""
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.PARAGRAPH, new_block)
 
-    def test_block_to_blocktype_quote(self):
+    def test_block_to_blocktype_quote_multi_line(self):
         markdown_block = """>
 >test string"""
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.QUOTE, new_block)
 
-    def test_block_to_blocktype_quote_2(self):
+    def test_block_to_blocktype_quote_one_line(self):
         markdown_block = """> test string"""
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.QUOTE, new_block)
 
-    def test_block_to_blocktype_quote_3(self):
+    def test_block_to_blocktype_quote_multi_line_space_and_no_space(self):
         markdown_block = """> test string
 >teststring"""
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.QUOTE, new_block)
 
-    def test_block_to_blocktype_quote_4(self):
+    def test_block_to_blocktype_quote_multi_line_no_space_and_space(self):
         markdown_block = """>test string
 > teststring"""
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.QUOTE, new_block)
 
-    def test_block_to_blocktype_quote_bait(self):
+    def test_block_to_blocktype_quote_bait_new_line(self):
         markdown_block = """> test string
 teststring"""
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.PARAGRAPH, new_block)
 
-    def test_block_to_blocktype_quote_bait_2(self):
+    def test_block_to_blocktype_quote_bait_starting_line(self):
         markdown_block = """test string
 > teststring"""
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.PARAGRAPH, new_block)
 
-    def test_block_to_blocktype_quote_bait_3(self):
+    def test_block_to_blocktype_quote_bait_in_middle(self):
         markdown_block = """> test string
 > teststring
 teststring
@@ -218,7 +218,7 @@ teststring
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.PARAGRAPH, new_block)
 
-    def test_block_to_blocktype_quote_bait_4(self):
+    def test_block_to_blocktype_quote_bait_extra_white_space(self):
         markdown_block = """> test string
 > teststring
  > teststring
@@ -231,41 +231,41 @@ teststring
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.UNORDERED_LIST, new_block)
 
-    def test_block_to_blocktype_unordered_list_2(self):
+    def test_block_to_blocktype_unordered_list_multi_line(self):
         markdown_block = """- test string
 - test string"""
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.UNORDERED_LIST, new_block)
 
-    def test_block_to_blocktype_unordered_list_3(self):
+    def test_block_to_blocktype_unordered_list_multi_line_3(self):
         markdown_block = """- test string
 - test string
 - test string"""
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.UNORDERED_LIST, new_block)
 
-    def test_block_to_blocktype_unordered_list_bait(self):
+    def test_block_to_blocktype_unordered_list_bait_no_space(self):
         markdown_block = """-test string
 - test string
 - test string"""
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.PARAGRAPH, new_block)
 
-    def test_block_to_blocktype_unordered_list_bait_2(self):
+    def test_block_to_blocktype_unordered_list_bait_no_space_middle(self):
         markdown_block = """- test string
 -test string
 - test string"""
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.PARAGRAPH, new_block)
 
-    def test_block_to_blocktype_unordered_list_bait_3(self):
+    def test_block_to_blocktype_unordered_list_bait_wrong_start_middle(self):
         markdown_block = """- test string
 test string
 - test string"""
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.PARAGRAPH, new_block)
 
-    def test_block_to_blocktype_unordered_list_bait_4(self):
+    def test_block_to_blocktype_unordered_list_bait_extra_space_middle(self):
         markdown_block = """- test string
  - test string
 - test string"""
@@ -313,7 +313,7 @@ test string
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.ORDERED_LIST, new_block)
 
-    def test_block_to_blocktype_ordered_list_bait(self):
+    def test_block_to_blocktype_ordered_list_bait_extra_white_space(self):
         markdown_block = """1. test string
 2. test string
 3. test string
@@ -321,7 +321,7 @@ test string
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.PARAGRAPH, new_block)
 
-    def test_block_to_blocktype_ordered_list_bait_2(self):
+    def test_block_to_blocktype_ordered_list_bait_no_space(self):
         markdown_block = """1.test string
 2. test string
 3. test string
@@ -329,7 +329,7 @@ test string
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.PARAGRAPH, new_block)
 
-    def test_block_to_blocktype_ordered_list_bait_3(self):
+    def test_block_to_blocktype_ordered_list_bait_wrong_count(self):
         markdown_block = """1. test string
 3. test string
 5. test string
@@ -338,7 +338,7 @@ test string
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.PARAGRAPH, new_block)
 
-    def test_block_to_blocktype_ordered_list_bait_4(self):
+    def test_block_to_blocktype_ordered_list_bait_missing_count_middle(self):
         markdown_block = """1. test string
 test string
 3. test string
@@ -347,7 +347,7 @@ test string
         new_block = block_to_block_type(markdown_block)
         self.assertEqual(BlockType.PARAGRAPH, new_block)
 
-    def test_block_to_blocktype_ordered_list_bait_5(self):
+    def test_block_to_blocktype_ordered_list_bait_wrong_start(self):
         markdown_block = """2. test string
 3. test string
 4. test string
