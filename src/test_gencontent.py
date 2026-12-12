@@ -1,6 +1,6 @@
 import unittest
 
-from gencontent import extract_title
+from gencontent import extract_title, generate_pages_recursive
 
 
 class TestExtractTitle(unittest.TestCase):
@@ -44,6 +44,11 @@ no title
             self.fail("Should have raised an exception")
         except Exception:
             pass
+
+
+class TestGeneratePagesRecursive(unittest.TestCase):
+    def test_scratch(self):
+        generate_pages_recursive("./content", "./template.html", "./public")
 
 
 if __name__ == "__main__":
